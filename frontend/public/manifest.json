@@ -1,0 +1,31 @@
+{
+  "name": "StudentsLifeDash",
+  "short_name": "SLD",
+  "description": "AI-powered Student Lifestyle Analytics Dashboard",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#6170f3",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity", "health"],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "url": "/dashboard",
+      "description": "Open your analytics dashboard"
+    },
+    {
+      "name": "Log Today",
+      "url": "/lifestyle/log",
+      "description": "Log today's lifestyle data"
+    }
+  ]
+}

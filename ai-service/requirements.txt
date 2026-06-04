@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic
+httpx>=0.28.0
+python-dotenv
+numpy
+pandas
+scikit-learn
+joblib
+anthropic
+python-multipart

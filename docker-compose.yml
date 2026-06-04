@@ -1,0 +1,88 @@
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: sld_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: students_dashboard
+      MYSQL_USER: sld_user
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/sample_data.sql:/docker-entrypoint-initdb.d/02-sample.sql
+    networks:
+      - sld_network
+
+  # Laravel Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sld_backend
+    restart: unless-stopped
+    working_dir: /var/www
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - DB_HOST=mysql
+      - DB_DATABASE=students_dashboard
+      - DB_USERNAME=sld_user
+      - DB_PASSWORD=secret
+      - AI_SERVICE_URL=http://ai-service:8001
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mysql
+    networks:
+      - sld_network
+    volumes:
+      - ./backend:/var/www
+
+  # Python AI Service
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: sld_ai
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      - DEBUG=True
+      - ALLOWED_ORIGINS=http://localhost:8000
+    networks:
+      - sld_network
+    volumes:
+      - ./ai-service:/app
+
+  # React Frontend (Dev)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sld_frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000/api
+      - VITE_AI_URL=http://localhost:8001
+    depends_on:
+      - backend
+    networks:
+      - sld_network
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+volumes:
+  mysql_data:
+
+networks:
+  sld_network:
+    driver: bridge

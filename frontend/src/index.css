@@ -1,0 +1,340 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================
+   CSS Custom Properties
+================================ */
+:root {
+  --color-primary: #6170f3;
+  --color-primary-dark: #4d4de8;
+  --color-accent-cyan: #22d3ee;
+  --color-accent-purple: #a855f7;
+  --color-accent-pink: #ec4899;
+  --color-accent-green: #22c55e;
+  --color-accent-orange: #f97316;
+  --bg-dark: #0a0a0f;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --sidebar-width: 260px;
+  --navbar-height: 64px;
+}
+
+/* ================================
+   Base Resets
+================================ */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(97, 112, 243, 0.3);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(97, 112, 243, 0.6);
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(97, 112, 243, 0.3);
+    color: white;
+  }
+}
+
+/* ================================
+   Utility Components
+================================ */
+@layer components {
+
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    @apply bg-white/[0.07] border-white/[0.15];
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(97, 112, 243, 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Neon Buttons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #6170f3, #4d4de8);
+    box-shadow: 0 4px 15px rgba(97, 112, 243, 0.3);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 25px rgba(97, 112, 243, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white border border-white/[0.15] transition-all duration-300;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .btn-secondary:hover {
+    @apply bg-white/[0.1] border-white/[0.25];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl text-white/70 transition-all duration-200;
+  }
+
+  .btn-ghost:hover {
+    @apply bg-white/[0.06] text-white;
+  }
+
+  /* Neon Gradient Text */
+  .text-gradient-blue {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #6170f3, #22d3ee);
+  }
+
+  .text-gradient-purple {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #a855f7, #ec4899);
+  }
+
+  .text-gradient-green {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #22c55e, #22d3ee);
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge text-primary-300;
+    background: rgba(97, 112, 243, 0.15);
+    border: 1px solid rgba(97, 112, 243, 0.3);
+  }
+
+  .badge-success {
+    @apply badge text-green-300;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+  }
+
+  .badge-warning {
+    @apply badge text-orange-300;
+    background: rgba(249, 115, 22, 0.15);
+    border: 1px solid rgba(249, 115, 22, 0.3);
+  }
+
+  .badge-danger {
+    @apply badge text-red-300;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  /* Input Fields */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl text-white placeholder-white/40 transition-all duration-200 outline-none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .input-field:focus {
+    border-color: rgba(97, 112, 243, 0.5);
+    box-shadow: 0 0 0 3px rgba(97, 112, 243, 0.1);
+  }
+
+  /* Neon Divider */
+  .neon-divider {
+    @apply w-full h-px;
+    background: linear-gradient(90deg, transparent, rgba(97, 112, 243, 0.5), transparent);
+  }
+
+  /* Stat Card */
+  .stat-card {
+    @apply glass-card p-5 flex flex-col gap-3;
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/60 transition-all duration-200 cursor-pointer text-sm font-medium;
+  }
+
+  .nav-item:hover {
+    @apply bg-white/[0.06] text-white;
+  }
+
+  .nav-item.active {
+    @apply text-white;
+    background: rgba(97, 112, 243, 0.15);
+    border: 1px solid rgba(97, 112, 243, 0.2);
+  }
+
+  /* Section heading */
+  .section-title {
+    @apply text-2xl font-display font-semibold text-white tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-white/50 text-sm mt-1;
+  }
+
+  /* Loading skeleton */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg,
+      rgba(255,255,255,0.05) 25%,
+      rgba(255,255,255,0.1) 50%,
+      rgba(255,255,255,0.05) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply w-full h-2 rounded-full overflow-hidden;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  /* Metric pill */
+  .metric-up {
+    @apply flex items-center gap-1 text-xs text-green-400;
+  }
+
+  .metric-down {
+    @apply flex items-center gap-1 text-xs text-red-400;
+  }
+}
+
+/* ================================
+   Ambient Background Effects
+================================ */
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-glow-1 {
+  width: 400px;
+  height: 400px;
+  background: rgba(97, 112, 243, 0.12);
+  top: -100px;
+  left: -100px;
+}
+
+.ambient-glow-2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(168, 85, 247, 0.08);
+  bottom: 100px;
+  right: -50px;
+}
+
+/* ================================
+   Chart Overrides
+================================ */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(15, 15, 26, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+.recharts-tooltip-label {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-family: 'DM Sans', sans-serif !important;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.05) !important;
+}
+
+.recharts-xAxis .recharts-cartesian-axis-tick text,
+.recharts-yAxis .recharts-cartesian-axis-tick text {
+  fill: rgba(255, 255, 255, 0.4) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 12px !important;
+}
+
+/* ================================
+   Page Transitions
+================================ */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.page-exit {
+  opacity: 1;
+}
+
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+/* ================================
+   Responsive Sidebar
+================================ */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 0px;
+  }
+}
